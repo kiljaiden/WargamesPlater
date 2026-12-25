@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="WARGAMESPLATER_TOGGLE" header="WARGAMESPLATER">WargamesPlater.Options:Toggle()</Binding>
+  <Binding name="WARGAMESPLATER_ENEMIES">WargamesPlater.CVars:ToggleEnemies()</Binding>
+  <Binding name="WARGAMESPLATER_FRIENDS">WargamesPlater.CVars:ToggleFriends()</Binding>
+</Bindings>
