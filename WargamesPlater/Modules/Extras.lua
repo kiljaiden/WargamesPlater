@@ -314,7 +314,9 @@ CV.GameNames = GameNames
 local function AutoToggle(inCombat)
   local c = WP.db.cvars
   if c.autoEnemy then SetCVar("nameplateShowEnemies", (inCombat and c.enemyInCombat or (not inCombat and c.enemyOutCombat)) and 1 or 0) end
-  if c.autoFriend then SetCVar("nameplateShowFriends", (inCombat and c.friendInCombat or (not inCombat and c.friendOutCombat)) and 1 or 0) end
+  -- si Centinela las ha encendido para sus círculos, no se apagan en combate
+  local circulos = inCombat and WP.CirculosActivos and WP.CirculosActivos()
+  if c.autoFriend and not circulos then SetCVar("nameplateShowFriends", (inCombat and c.friendInCombat or (not inCombat and c.friendOutCombat)) and 1 or 0) end
   if not inCombat then GameNames() end
 end
 -- las placas se encienden y apagan también con las teclas del juego (V, Mayús+V, Ctrl+V)

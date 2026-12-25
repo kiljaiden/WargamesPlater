@@ -59,8 +59,14 @@ function U.Anchor(obj, rel, a)
   end
 end
 
+--- Letra y tamaño de un texto: los suyos, salvo que en General haya una letra para todos.
+function U.Letra(t, mas)
+  local g = WP.db and WP.db.general or {}
+  return (g.fuente or "") ~= "" and g.fuente or t.font or "Fonts\\ARIALN.TTF", math.max(6, ((t.size or 10) + (mas or 0)) * (g.multLetra or 1))
+end
 function U.Font(fs, t)
-  fs:SetFont(t.font or "Fonts\\ARIALN.TTF", t.size or 10, t.outline or "OUTLINE")
+  local f, s = U.Letra(t)
+  if not fs:SetFont(f, s, t.outline or "OUTLINE") then fs:SetFont("Fonts\\ARIALN.TTF", s, t.outline or "OUTLINE") end
   local c = t.color or { 1, 1, 1, 1 }
   fs:SetTextColor(c[1], c[2], c[3], c[4] or 1)
   fs:SetShadowOffset(1, -1); fs:SetShadowColor(0, 0, 0, (t.outline == "" and 0.9) or 0.4)

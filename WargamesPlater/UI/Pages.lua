@@ -10,6 +10,18 @@ local O = WP.Options
 
 local TEX = {}
 for _, n in ipairs(D.TEXTURE_LIST) do TEX[#TEX + 1] = { n, n } end
+-- las propias y todas las de SharedMedia
+do
+  local base = TEX
+  TEX = function()
+    local l, LSM = {}, LibStub and LibStub("LibSharedMedia-3.0", true)
+    for _, x in ipairs(base) do l[#l + 1] = x end
+    for _, n in ipairs(LSM and LSM:List("statusbar") or {}) do if not rawget(D.TEXTURES, n) then l[#l + 1] = { n, n } end end
+    return l
+  end
+end
+local function FUENTES() return ns.Letra.FontList(true) end
+local function FUENTESG() local l = FUENTES(); table.insert(l, 1, { "", "La de cada texto" }); return l end
 local HL = { { "Brillo", "Brillo" }, { "Barra", "Barra" }, { "Rayas", "Rayas" } }
 local function pct(v) return ("%d%%"):format(v * 100 + 0.5) end
 
@@ -68,6 +80,8 @@ O:Page({ key = "general", name = "General", group = "aspecto", icon = "Interface
   build = function(page)
     O.Form(page, {
       { "header", "Barras" },
+      { "choice", "Una sola letra para todos los textos", "general.fuente", FUENTESG },
+      { "slider", "Tamaño de todas las letras", "general.multLetra", 0.7, 1.6, 0.05, pct },
       { "choice", "Textura de la vida", "general.texture", TEX },
       { "choice", "Textura del fondo", "general.bgTexture", TEX },
       { "color", "Color del fondo", "general.bgColor" },
@@ -98,7 +112,7 @@ local function TextBlock(kind, key, title, extra)
     { "header", title },
     { "toggle", "Mostrar", p .. ".show" },
     { "slider", "Tamaño", p .. ".size", 6, 24, 1 },
-    { "choice", "Fuente", p .. ".font", D.FONTS },
+    { "choice", "Fuente", p .. ".font", FUENTES },
     { "choice", "Borde de la letra", p .. ".outline", D.OUTLINES },
     { "color", "Color", p .. ".color" },
     { "choice", "Posición", p .. ".anchor.1", D.SIDES },

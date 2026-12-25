@@ -31,6 +31,7 @@ end
 
 WP.DEFAULTS = {
   general = {
+    fuente = "", multLetra = 1,      -- una sola letra para todos los textos ("" = la de cada uno) y su tamaño
     texture = "Suave", bgTexture = "Liso", bgColor = { 0.05, 0.05, 0.07, 0.85 },
     border = true, borderColor = { 0, 0, 0, 1 }, borderSize = 1,
     globalScale = 1, offsetY = 0,
@@ -38,7 +39,6 @@ WP.DEFAULTS = {
     numberFormat = "es",              -- "es" (12,3 mil / 1,2 M) | "corto" (12.3K / 1.2M) | "completo"
     shortNames = false, shortNamesLen = 18,
     clickThroughFriends = false,
-    hideBlizzardCastbar = false,
     updateRate = 0.1,
     showWorldBossIcon = true,
   },

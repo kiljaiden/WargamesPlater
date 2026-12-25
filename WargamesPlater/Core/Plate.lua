@@ -128,7 +128,7 @@ function Plate:OnlyName(uf, on)
   Shown(uf.hb, not on)
   if on then
     uf.nameText:SetParent(uf); uf.nameText:ClearAllPoints(); uf.nameText:SetPoint("CENTER", uf, "CENTER", 0, 0)
-    uf.nameText:SetFont(k.name.font, (k.name.size or 11) + 1, k.name.outline)
+    do local f, s = U.Letra(k.name, 1); uf.nameText:SetFont(f, s, k.name.outline) end
   else
     uf.nameText:SetParent(uf.over); U.Font(uf.nameText, k.name); U.Anchor(uf.nameText, uf.hb, k.name.anchor)
   end
@@ -275,6 +275,8 @@ function Plate:Update(uf, full)
   if t.rangeEnabled and uf.outOfRange and not isT then alpha = math.min(alpha, t.rangeAlpha) end
   if t.notAffectingCombat and InCombatLockdown() and uf.unit and not UnitAffectingCombat(uf.unit) and not isT then alpha = math.min(alpha, t.notAffectingAlpha) end
   if uf.scriptAlpha then alpha = uf.scriptAlpha end
+  -- Centinela encendió las aliadas solo para sus círculos: se ven las de quien lleva marca
+  if uf.reaction == "friendly" and not isT and WP.OcultaAliado and WP.OcultaAliado(uf.name) then alpha = 0 end
   uf:SetAlpha(alpha)
   -- escala y capa
   local sc = (uf.baseScale or 1) * (isT and (t.scale or 1) or 1) * (uf.scriptScale or 1)

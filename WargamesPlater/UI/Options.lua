@@ -328,3 +328,27 @@ function O:Refresh() if f and f:IsShown() then self:Open(self.cur) end end
 WP:Listen("PROFILE", function() if f then for _, p in pairs(O.pages) do p:Hide() end; wipe(O.pages); if f:IsShown() then O:Open(O.cur) end end end)
 
 WP:Slash({ "opciones" }, "abre las opciones", function() O:Open() end)
+
+-- Registro común de estilo (lo administra JaidenUI+). "" y 1 son los valores de serie.
+do
+	local E = _G.WargamesEstilo or {}; _G.WargamesEstilo = E; E.addons = E.addons or {}
+	E.addons["WargamesPlater"] = {
+		claves = function() return { font = true, letra = true, barra = true, escala = true } end,
+		leer = function()
+			local g = WP.db and WP.db.general; if not g then return end
+			return { font = g.fuente or "", letra = g.multLetra or 1, barra = g.texture ~= WP.DEFAULTS.general.texture and WP.Data.TEXTURES[g.texture] or "", escala = g.globalScale or 1 }
+		end,
+		poner = function(t)
+			local g = WP.db and WP.db.general; if not g then return end
+			if t.font then g.fuente = t.font end
+			if t.letra then g.multLetra = t.letra end
+			if t.escala then g.globalScale = t.escala end
+			if t.barra then
+				local n = t.barra ~= "" and t.barra or WP.DEFAULTS.general.texture
+				g.texture, WP.db.cast.texture = n, n
+			end
+			for _, k in ipairs({ "font", "letra" }) do if t[k] then LT:Set(k, t[k]) end end      -- también su ventana de opciones
+			if WP.Plate then WP:RefreshAll() end
+		end,
+	}
+end

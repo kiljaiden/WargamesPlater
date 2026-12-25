@@ -4,7 +4,7 @@
 ## Notes: Nameplates for 3.3.5a with the ideas of Plater: auras, cast bars, threat, colors per NPC and spell, scripts, mods, animations and a visual designer. Works with and without AwesomeWotlk.
 ## Notes-esES: Placas de nombre para 3.3.5a con las ideas de Plater: auras, barras de lanzamiento, amenaza, colores por PNJ y por hechizo, scripts, mods, animaciones y diseñador visual. Funciona con y sin AwesomeWotlk.
 ## Notes-esMX: Placas de nombre para 3.3.5a con las ideas de Plater: auras, barras de lanzamiento, amenaza, colores por PNJ y por hechizo, scripts, mods, animaciones y diseñador visual. Funciona con y sin AwesomeWotlk.
-## Version: 1.0.7
+## Version: 1.1.0
 ## X-License: Todos los derechos reservados (ver LICENCIA.txt)
 ## IconTexture: Interface\AddOns\WargamesPlater\Media\Logo
 ## SavedVariables: WargamesPlaterDB

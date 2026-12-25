@@ -51,6 +51,7 @@ D.TEXTURES = {
 }
 -- cualquier otra barra de SharedMedia vale por su nombre
 setmetatable(D.TEXTURES, { __index = function(_, n)
+  if type(n) == "string" and n:find("\\", 1, true) then return n end      -- ya es una ruta
   local LSM = type(n) == "string" and LibStub and LibStub("LibSharedMedia-3.0", true)
   return LSM and LSM:Fetch("statusbar", n, true) or nil
 end })

@@ -86,21 +86,45 @@ local function Unbury(fs)
   fs:SetAlpha(1); fs:Show()
 end
 WP.BuryText = Bury
+-- Las barras, el icono, el escudo, la calavera... cuelgan de un marco siempre oculto. No basta con hacerlos transparentes:
+-- al empezar un lanzamiento (o al cambiar la amenaza, el ratón o la marca) el cliente les devuelve la opacidad y salía
+-- la barra de casteo antigua debajo de la nuestra. Aquí no se pueden ver, y su valor se sigue leyendo igual.
+local OCULTO = CreateFrame("Frame"); OCULTO:Hide()
+local PIEZAS = { "hb", "cb", "cbBorder", "cbShield", "cbIcon", "highlight", "boss", "raid", "elite" }
+-- El borde y el brillo de amenaza se quedan en la placa, que es por donde otros addons la reconocen: se pintan con una
+-- sola esquina transparente de su dibujo.
+local LISAS = { "border", "threat" }
 local function HideBlizzard(b)
-  for _, k in ipairs({ "border", "cbBorder", "cbShield", "cbIcon", "highlight", "boss", "raid", "elite", "threat" }) do
-    if b[k] and b[k].SetAlpha then b[k]:SetAlpha(0) end
+  for _, k in ipairs(PIEZAS) do
+    local r = b[k]
+    if r and r.SetParent and r:GetParent() ~= OCULTO then r.wpParent = r:GetParent(); r:SetParent(OCULTO) end
+  end
+  for _, k in ipairs(LISAS) do
+    local r = b[k]
+    if r and r.SetTexCoord then
+      if not r.wpCoord then r.wpCoord = { r:GetTexCoord() } end
+      r:SetTexCoord(0, 0, 0, 0, 0, 0, 0, 0); r:SetAlpha(0)
+    end
   end
   Bury(b.name)
   Bury(b.level)
-  if b.hb then b.hb:SetAlpha(0) end
-  if b.cb then b.cb:SetAlpha(0) end
 end
 WP.HideBlizzard = HideBlizzard
 function WP.ShowBlizzard(b)
-  for _, k in ipairs({ "border", "cbBorder", "cbShield", "cbIcon", "highlight", "boss", "raid", "elite", "threat", "hb", "cb" }) do
-    if b[k] and b[k].SetAlpha then b[k]:SetAlpha(1) end
+  for _, k in ipairs(PIEZAS) do
+    local r = b[k]
+    if r and r.wpParent then r:SetParent(r.wpParent); r.wpParent = nil; r:SetAlpha(1) end
+  end
+  for _, k in ipairs(LISAS) do
+    local r = b[k]
+    if r and r.wpCoord then r:SetTexCoord(unpack(r.wpCoord)); r.wpCoord = nil; r:SetAlpha(1) end
   end
   Unbury(b.name); Unbury(b.level)
+end
+--- ¿Se ha escapado alguna pieza? (otro addon la ha vuelto a colgar de la placa)
+local function Suelta(b)
+  for _, k in ipairs(PIEZAS) do local r = b[k]; if r and r.GetParent and r:GetParent() ~= OCULTO then return true end end
+  return b.border and b.border.GetTexCoord and select(8, b.border:GetTexCoord()) ~= 0 or false
 end
 
 -- en el modo clásico, la barra de lanzamiento del juego avisa sola
@@ -108,8 +132,10 @@ function WP.HookCast(uf)
   local cb = uf.b.cb
   if not cb or uf.hookedCB == cb then return end
   uf.hookedCB = cb
-  cb:HookScript("OnShow", function() if uf.b.cb == cb then WP:Fire("BLIZZ_CAST", uf, true) end end)
-  cb:HookScript("OnHide", function() if uf.b.cb == cb then WP:Fire("BLIZZ_CAST", uf, false) end end)
+  -- (oculta no llegan OnShow ni OnHide; sus valores sí)
+  local visto = false
+  local function mira() local v = cb:IsShown() and true or false; if v ~= visto and uf.b.cb == cb then visto = v; WP:Fire("BLIZZ_CAST", uf, v) end end
+  if not WP.modern then uf.miraCB = mira end
 end
 
 --- Vuelve a buscar las piezas del juego si faltan (otro addon pudo moverlas) y las esconde
@@ -289,6 +315,7 @@ loop:SetScript("OnUpdate", function(_, el)
       uf.isTarget = hasTarget and a > 0.99
       uf.isMouse = uf.b.highlight and uf.b.highlight:IsShown() or false
       if uf.isTarget ~= wasTarget then WP:Fire("TARGET_PLATE", uf) end
+      if uf.miraCB and not uf.disabled then uf.miraCB() end
     end
     if not uf.disabled then uf.plate:SetAlpha(1) end      -- la opacidad la lleva Wargames Plater (en los dos motores)
   end
@@ -309,6 +336,7 @@ function WP:UpdatePlate(uf, full, dt)
   if uf.disabled and not full then return end
   local bn = uf.b and uf.b.name
   if bn and not uf.disabled and (bn:IsShown() or bn:GetAlpha() > 0) then Bury(bn); Bury(uf.b.level) end
+  if not uf.disabled and Suelta(uf.b) then HideBlizzard(uf.b) end
   local unit = uf.unit
   if self.modern then
     uf.isTarget = UnitIsUnit(unit, "target") and true or false
