@@ -11,6 +11,10 @@ Placas de nombre totalmente configurables, con las ideas de Plater adaptadas a l
 > [!NOTE]
 > **[Descargar la versión 1.0.6](https://github.com/kiljaiden/WargamesPlater/releases/latest)**
 
+<p align="center">
+  <img src="captura.png" alt="Wargames Plater en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Placas
