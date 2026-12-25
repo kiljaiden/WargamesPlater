@@ -49,6 +49,11 @@ D.TEXTURES = {
   ["Cristal"] = WP.MEDIA .. "BarCristal",
   ["Blizzard"] = "Interface\\TargetingFrame\\UI-StatusBar",
 }
+-- cualquier otra barra de SharedMedia vale por su nombre
+setmetatable(D.TEXTURES, { __index = function(_, n)
+  local LSM = type(n) == "string" and LibStub and LibStub("LibSharedMedia-3.0", true)
+  return LSM and LSM:Fetch("statusbar", n, true) or nil
+end })
 D.TEXTURE_LIST = { "Suave", "Brillo", "Cristal", "Rayas", "Liso", "Blizzard" }
 D.HIGHLIGHTS = { ["Brillo"] = WP.MEDIA .. "SelGlow", ["Barra"] = WP.MEDIA .. "SelBar", ["Rayas"] = WP.MEDIA .. "SelRayas" }
 D.FONTS = {

@@ -6,10 +6,10 @@
 
 Placas de nombre totalmente configurables, con las ideas de Plater adaptadas a la 3.3.5a.
 
-![versión](https://img.shields.io/badge/versión-1.0.6-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-1.0.7-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 1.0.6](https://github.com/kiljaiden/WargamesPlater/releases/latest)**
+> **[Descargar la versión 1.0.7](https://github.com/kiljaiden/WargamesPlater/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Plater en el juego" width="900">
